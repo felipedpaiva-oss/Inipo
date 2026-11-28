@@ -1,0 +1,172 @@
+"""Critérios de busca e avaliação dos anúncios."""
+from __future__ import annotations
+
+import re
+import unicodedata
+
+TETO_TOTAL = 1400        # aluguel + condomínio + aquecimento
+TETO_ALUGUEL_SEM_DESPESAS = 1100  # quando despesas não são informadas
+MAX_PIANO_SEM_ELEVADOR = 2
+
+# Zonas: tier 3 = sonho, 2 = boa opção, 1 = aceitável, 0 = fora
+ZONAS_COMUNE = {"lipomo": 3, "brunate": 1, "blevio": 1}
+QUARTIERI_COMO_OK = {
+    "lora": 2,
+    "como centro": 1, "centro": 1, "citta murata": 1, "piazza duomo": 1, "piazza volta": 1,
+    "piazza roma": 1, "piazza san fedele": 1, "piazza cavour": 1, "duomo": 1,
+    "borghi": 1, "valduce": 1, "borgo vico": 1, "villa olmo": 1, "san rocco": 1, "san giorgio": 1,
+    "sant'agostino": 1, "sant agostino": 1, "san bartolomeo": 1,
+    "sagnino": 1, "civiglio": 1, "camnago volta": 1, "camnago": 1,
+    # subdivisões do OpenStreetMap dentro de Centro/Borghi
+    "vico": 1, "san giuliano": 1, "caserme": 1, "san martino": 1,
+}
+INCERTOS = {"villa olmo", "borgo vico", "vico", "caserme", "san martino", "san giuliano"}
+QUARTIERI_COMO_FORA = {
+    "monte olimpino", "camerlata", "ponte chiasso", "rebbio", "albate", "breccia",
+    "prestino", "garzola", "muggio", "tavernola", "trecallo", "lazzago", "muggiò",
+    "cernobbio", "acquanera",
+}
+
+
+def _norm(s: str) -> str:
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def zona(listing: dict) -> tuple[str, int, bool]:
+    """Retorna (nome_da_zona, tier, precisa_verificar)."""
+    comune = listing.get("comune_query", "")
+    if comune in ZONAS_COMUNE:
+        return comune.capitalize(), ZONAS_COMUNE[comune], False
+    candidates = [listing.get("geo_suburb") or "", listing.get("address", "")]
+    for cand in candidates:
+        hay = _norm(cand)
+        if not hay:
+            continue
+        for q in QUARTIERI_COMO_FORA:
+            if re.search(r"\b" + re.escape(_norm(q)) + r"\b", hay):
+                return q.title(), 0, False
+        for q, t in sorted(QUARTIERI_COMO_OK.items(), key=lambda kv: -len(kv[0])):
+            if re.search(r"\b" + re.escape(_norm(q)) + r"\b", hay):
+                return q.title(), t, q in INCERTOS
+    return "Como (zona não identificada)", 1, True
+
+
+def locali_e_camere(listing: dict) -> tuple[int | None, int | None]:
+    t = _norm(listing.get("text", "") + " " + listing.get("title", ""))
+    locali = listing.get("locali_tipologia")
+    if locali is None:
+        for pat, n in [(r"monolocal", 1), (r"bilocal", 2), (r"trilocal", 3), (r"quadrilocal", 4),
+                       (r"pentalocal|cinque locali|5 locali", 5), (r"\b4 locali|quattro locali", 4),
+                       (r"\b3 locali|tre locali", 3), (r"\b2 locali|due locali", 2)]:
+            if re.search(pat, t):
+                locali = n
+                break
+    camere = None
+    m = re.search(r"\b(\d|due|tre|quattro|una)\s+(?:ampie\s+|grandi\s+)?camer[ae]", t)
+    if m:
+        camere = {"una": 1, "due": 2, "tre": 3, "quattro": 4}.get(m.group(1)) or int(m.group(1))
+    if camere is None and locali:
+        camere = max(locali - 1, 0)
+    return locali, camere
+
+
+def arredato(listing: dict) -> str:
+    d = _norm(listing.get("details", "") + " " + listing.get("text", ""))
+    if "non arredato" in d or "vuoto" in d:
+        return "não"
+    if "parzialmente arredato" in d or "semi arredato" in d or "semiarredato" in d:
+        return "parcial"
+    if "arredato" in d:
+        return "sim"
+    return "n/d"
+
+
+def despesas(listing: dict) -> float | None:
+    t = _norm(listing.get("text", ""))
+    m = re.search(r"spese(?: condominiali)?[^0-9]{0,25}(\d{2,4})", t)
+    return float(m.group(1)) if m else None
+
+
+def piano_ok(listing: dict) -> tuple[bool | None, str]:
+    p = _norm(listing.get("piano") or "")
+    if not p:
+        return None, "andar n/d"
+    has_lift = "con ascensore" in p
+    no_lift = "senza ascensore" in p
+    m = re.search(r"(-?\d+)", p)
+    floor = int(m.group(1)) if m else (0 if re.search(r"terra|rialzato", p) else None)
+    if has_lift:
+        return True, p
+    if floor is None:
+        return None, p
+    if floor <= MAX_PIANO_SEM_ELEVADOR:
+        return True, p
+    return (False if no_lift else None), p
+
+
+def avaliar(listing: dict) -> dict:
+    z, tier, z_unc = zona(listing)
+    locali, camere = locali_e_camere(listing)
+    arr = arredato(listing)
+    sp = despesas(listing)
+    price = listing.get("price")
+    pok, ptxt = piano_ok(listing)
+    motivos, verificar = [], []
+
+    t_all = _norm(listing.get("text", "") + " " + listing.get("title", "") + " " + (listing.get("url") or ""))
+    if tier == 0:
+        motivos.append(f"zona fora ({z})")
+    if re.search(r"svizzera|balerna|chiasso|mendrisio|lugano|ticino", t_all):
+        motivos.append("fora da Itália/zona (Suíça)")
+    if re.search(r"posto letto|stanza in affitto|stanza matrimoniale|stanza singola|camera singola|camera doppia|uso foresteria|solo studenti|per studenti", t_all):
+        motivos.append("quarto/posto letto ou restrito")
+    if re.search(r"box / garage|box auto|posto auto in affitto|aree edificabili|terreno|ufficio|negozio|locale commerciale", _norm(listing.get("title", "") + " " + listing.get("tipologia", ""))) or "aree edificabili" in t_all:
+        motivos.append("não residencial")
+    if re.search(r"rent to buy|affitto con riscatto", t_all):
+        motivos.append("rent to buy")
+    if price is not None and price < 450:
+        motivos.append(f"preço €{price:.0f} suspeito (quarto/box?)")
+    mq = listing.get("mq")
+    if mq and mq < 55:
+        motivos.append(f"{mq:.0f} m² (pequeno demais p/ 2 quartos)")
+    if z_unc:
+        verificar.append("confirmar quartiere")
+    if price is None:
+        verificar.append("preço n/d")
+    else:
+        if sp is not None:
+            total = price + sp
+            if total > TETO_TOTAL:
+                motivos.append(f"total €{total:.0f} > €{TETO_TOTAL}")
+            verificar.append("confirmar se aquecimento está incluído")
+        else:
+            total = None
+            if price > TETO_ALUGUEL_SEM_DESPESAS:
+                motivos.append(f"aluguel €{price:.0f} > €{TETO_ALUGUEL_SEM_DESPESAS} sem despesas informadas")
+            else:
+                verificar.append("despesas não informadas")
+    if locali is not None and locali < 3:
+        motivos.append(f"{locali} locali")
+    if camere is not None and camere < 2:
+        motivos.append(f"{camere} quarto")
+    if locali is None and camere is None:
+        verificar.append("nº de quartos n/d")
+    if pok is False:
+        motivos.append(f"andar sem elevador ({ptxt})")
+    elif pok is None:
+        verificar.append(f"andar/elevador ({ptxt})")
+
+    score = tier * 100 + {"sim": 30, "parcial": 15, "n/d": 10, "não": 0}[arr]
+    if price:
+        score += max(0, (TETO_TOTAL - (price + (sp or 150))) / 20)
+    score += (camere or 2) * 5 + (listing.get("bagni") or 1) * 3
+
+    return {
+        **listing,
+        "zona": z, "zona_tier": tier, "locali": locali, "camere": camere,
+        "arredato": arr, "spese": sp,
+        "total_estimado": (price + sp) if (price and sp is not None) else None,
+        "dentro": not motivos, "motivos": motivos, "verificar": verificar,
+        "score": round(score, 1),
+    }
