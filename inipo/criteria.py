@@ -129,7 +129,7 @@ def avaliar(listing: dict) -> dict:
         motivos.append("anúncio de venda")
     if re.search(r"\bun ufficio\b|uso ufficio|ad uso ufficio|cielo.terra", t_all):
         motivos.append("não residencial / propriedade inteira")
-    if re.search(r"spacest|book now|min\. stay|minimum stay", t_all):
+    if re.search(r"spacest|book now|min\. stay|minimum stay|executive living|ioaffitto\.it", t_all):
         motivos.append("plataforma de curta temporada")
     outros = r"\b(?:a|di|in) (nesso|cernobbio|maslianico|tavernerio|montorfano|capiago|senna comasco|torno|san fermo|villa guardia|grandate|casnate|lurate|cavallasca)\b"
     mo = re.search(outros, t_all)
