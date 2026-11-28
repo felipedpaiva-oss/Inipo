@@ -53,7 +53,7 @@ def zona(listing: dict) -> tuple[str, int, bool]:
 
 
 def locali_e_camere(listing: dict) -> tuple[int | None, int | None]:
-    t = _norm(listing.get("text", "") + " " + listing.get("title", ""))
+    t = _norm(listing.get("text", "") + " " + listing.get("title", "") + " " + (listing.get("url") or "").replace("-", " "))
     locali = listing.get("locali_tipologia")
     if locali is None:
         for pat, n in [(r"monolocal", 1), (r"bilocal", 2), (r"trilocal", 3), (r"quadrilocal", 4),
@@ -63,7 +63,7 @@ def locali_e_camere(listing: dict) -> tuple[int | None, int | None]:
                 locali = n
                 break
     camere = None
-    m = re.search(r"\b(\d|due|tre|quattro|una)\s+(?:ampie\s+|grandi\s+)?camer[ae]", t)
+    m = re.search(r"\b(\d|due|tre|quattro|una)\s+(?:ampie\s+|grandi\s+)?(?:camer[ae]|bedrooms?)", t)
     if m:
         camere = {"una": 1, "due": 2, "tre": 3, "quattro": 4}.get(m.group(1)) or int(m.group(1))
     if camere is None and locali:
@@ -123,6 +123,24 @@ def avaliar(listing: dict) -> dict:
         motivos.append("quarto/posto letto ou restrito")
     if re.search(r"box / garage|box auto|posto auto in affitto|aree edificabili|terreno|ufficio|negozio|locale commerciale", _norm(listing.get("title", "") + " " + listing.get("tipologia", ""))) or "aree edificabili" in t_all:
         motivos.append("não residencial")
+    if re.search(r"casa vacanz|affitti? brev|per vacanza|uso turistic|locazione turistic|affitto turistic|short.?term|holiday|settimanal|\bcin\b|\bcir\b|airbnb|soggiorni|-bull-", t_all):
+        motivos.append("aluguel turístico/curto (sem residência)")
+    if re.search(r"proponiamo in vendita|in vendita appartamento|vendesi", t_all):
+        motivos.append("anúncio de venda")
+    if re.search(r"\bun ufficio\b|uso ufficio|ad uso ufficio|cielo.terra", t_all):
+        motivos.append("não residencial / propriedade inteira")
+    if re.search(r"spacest|book now|min\. stay|minimum stay", t_all):
+        motivos.append("plataforma de curta temporada")
+    outros = r"\b(?:a|di|in) (nesso|cernobbio|maslianico|tavernerio|montorfano|capiago|senna comasco|torno|san fermo|villa guardia|grandate|casnate|lurate|cavallasca)\b"
+    mo = re.search(outros, t_all)
+    if mo and listing.get("comune_query") == "como":
+        motivos.append(f"texto cita outro comune ({mo.group(1)})")
+    addr = _norm(listing.get("address", "") + " " + listing.get("title", ""))
+    desc_fora = [q for q in QUARTIERI_COMO_FORA if re.search(r"\b" + re.escape(_norm(q)) + r"\b", addr + " " + t_all[:1500])]
+    if desc_fora and tier > 0 and listing.get("comune_query") == "como":
+        motivos.append(f"endereço/texto cita zona excluída ({desc_fora[0]})")
+    if re.search(r"fino al \d\d/\d\d/20(1\d|2[0-5])|\b2025\b", _norm(listing.get("date", ""))) or re.search(r"fino al \d\d/\d\d/20(1\d|2[0-5])", t_all):
+        motivos.append("anúncio antigo/desatualizado")
     if re.search(r"rent to buy|affitto con riscatto", t_all):
         motivos.append("rent to buy")
     if price is not None and price < 450:
@@ -151,7 +169,10 @@ def avaliar(listing: dict) -> dict:
     if camere is not None and camere < 2:
         motivos.append(f"{camere} quarto")
     if locali is None and camere is None:
-        verificar.append("nº de quartos n/d")
+        if mq and mq < 70:
+            motivos.append(f"quartos n/d e só {mq:.0f} m² (provável bilocale)")
+        else:
+            verificar.append("nº de quartos n/d")
     if pok is False:
         motivos.append(f"andar sem elevador ({ptxt})")
     elif pok is None:

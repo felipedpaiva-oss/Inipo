@@ -48,7 +48,6 @@ def main() -> None:
         key = e.get("url") or e["id"]
         current.add(key)
         prev = db.get(key)
-        e.pop("text", None)
         e["first_seen"] = prev["first_seen"] if prev else today
         e["last_seen"] = today
         e["novo"] = prev is None
@@ -76,13 +75,27 @@ def _fmt(e: dict) -> str:
         e.get("agency") or None,
     ]
     line = " · ".join(p for p in parts if p)
-    ver = f"\n  - verificar: {', '.join(e['verificar'])}" if e.get("verificar") else ""
+    dups = "".join(f"\n  - também em: {u}" for u in e.get("dup_urls", []))
+    ver = dups + (f"\n  - verificar: {', '.join(e['verificar'])}" if e.get("verificar") else "")
     return f"- {line}\n  - {e.get('url')}{ver}"
+
+
+def _dedup(items: list[dict]) -> list[dict]:
+    """Junta o mesmo imóvel publicado em vários portais (mesmo preço, m² e zona)."""
+    out, idx = [], {}
+    for e in items:
+        k = (e.get("price"), round(e.get("mq") or 0), e.get("zona"))
+        if e.get("price") and e.get("mq") and k in idx:
+            idx[k].setdefault("dup_urls", []).append(e.get("url"))
+            continue
+        idx[k] = e
+        out.append(e)
+    return out
 
 
 def write_report(today: str, db: dict) -> str:
     active = [e for e in db.values() if e.get("active")]
-    dentro = sorted([e for e in active if e["dentro"]], key=lambda e: -e["score"])
+    dentro = _dedup(sorted([e for e in active if e["dentro"]], key=lambda e: -e["score"]))
     novos = [e for e in dentro if e.get("novo")]
     acima = sorted([e for e in active if not e["dentro"] and e["zona_tier"] > 0 and len(e["motivos"]) == 1
                     and "sem despesas" in e["motivos"][0] and (e.get("price") or 0) <= criteria.TETO_TOTAL],
