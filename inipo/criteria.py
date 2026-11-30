@@ -20,7 +20,7 @@ QUARTIERI_COMO_OK = {
     # subdivisões do OpenStreetMap dentro de Centro/Borghi
     "vico": 1, "san giuliano": 1, "caserme": 1, "san martino": 1,
 }
-INCERTOS = {"villa olmo", "borgo vico", "vico", "caserme", "san martino", "san giuliano"}
+INCERTOS = {"villa olmo", "borgo vico", "vico", "san martino", "san giuliano"}  # Caserme confirmada pelo usuário em 30/11
 QUARTIERI_COMO_FORA = {
     "monte olimpino", "camerlata", "ponte chiasso", "rebbio", "albate", "breccia",
     "prestino", "garzola", "muggio", "tavernola", "trecallo", "lazzago", "muggiò",

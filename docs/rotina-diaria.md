@@ -1,0 +1,55 @@
+# Rotina diária (executada pela tarefa agendada às 5:39, horário de Brasília)
+
+Siga os passos em ordem. Se um passo falhar, continue os seguintes e relate a falha na notificação.
+
+## 1. Preparar
+```bash
+cd /home/user/Inipo   # ou o diretório do repositório
+git fetch origin claude/property-search-agent-como-q40kg2 && git checkout claude/property-search-agent-como-q40kg2 && git pull --no-edit origin claude/property-search-agent-como-q40kg2
+pip install -q -r requirements.txt
+```
+
+## 2. Coletar e avaliar
+```bash
+python -m inipo.run     # ~10 min; gera data/listings.json e reports/AAAA-MM-DD.md
+```
+Se o Caasa responder 403/429 ou o número de anúncios ativos cair mais de 50% em relação ao dia
+anterior, NÃO marque anúncios como removidos na planilha (passo 4) e avise na notificação.
+
+## 3. Alertas dos portais no Gmail
+Buscar `from:(immobiliare.it OR idealista.com OR idealista.it OR casa.it OR subito.it OR wikicasa.it) newer_than:1d -subject:("Messaggio inviato" OR "Richiesta")`.
+Ler cada alerta, extrair os anúncios e aplicar os critérios de `inipo/criteria.py` (zona, preço,
+quartos, andar). Anúncios que passarem e não estiverem no relatório entram na seção
+"Alertas por e-mail" do relatório do dia e na planilha (passo 4), com Link = URL do portal.
+
+## 4. Planilha "Casa em Como – acompanhamento"
+ID: `1zscM4iaUmf8oN0a_QjYkl5TELJBu1LjlQThAqJt9ro4`, aba `Imóveis`, colunas A:V.
+1. `get_values` em `'Imóveis'!A2:A` → gravar um ID por linha em `ids.txt` (linhas vazias como linha vazia).
+2. `python -m inipo.sheet_rows ids.txt > changes.json`
+3. `append_values` em `'Imóveis'!A1` com `changes.append` (a coluna H é null: é fórmula).
+4. Para cada linha em `set_inactive`, escrever `Não` na coluna S; em `set_active`, `Sim`.
+5. Nunca altere as colunas B (Status), T, U, V de linhas existentes, exceto no passo 5.
+
+## 5. Detectar contatos enviados
+Buscar no Gmail `in:sent newer_than:2d` e `from:noreply@immobiliare.it subject:("Messaggio inviato" OR "Richiesta") newer_than:2d`
+(e equivalentes dos outros portais). Se um e-mail enviado ou confirmação corresponder a um imóvel
+da planilha (link, endereço ou agência), mudar Status para `Contactado` e preencher T com a data.
+
+## 6. Rascunhos de e-mail (somente quando houver dossier)
+Se `config/dossier.md` existir: para cada imóvel NOVO dentro dos critérios com e-mail da agência
+encontrado (site da agência ou anúncio), criar um rascunho no Gmail em italiano formal (Lei):
+apresentação curta + resumo do dossier, perguntas específicas sobre o imóvel (despesas de
+condomínio e aquecimento, disponibilidade a partir de quando, tipo de contrato, possibilidade de
+transferir a residência, escola/creche próxima, andar/elevador quando faltar) e, no fim, como
+agendar a visita. Nunca enviar. Mudar Status para `Rascunho criado`.
+Sem dossier: pular este passo.
+
+## 7. Salvar
+```bash
+git add data reports && git commit -m "Busca diária AAAA-MM-DD" && git push origin claude/property-search-agent-como-q40kg2
+```
+
+## 8. Notificar
+- Enviar PushNotification (até 200 caracteres): "Casa Como: N novos (melhor: zona €preço m²). M rascunhos." ou "Casa Como: nada novo hoje."
+- Responder na conversa com a lista dos NOVOS dentro dos critérios (zona, total/aluguel, m², quartos,
+  banheiros, mobiliado, andar, link) e as falhas, se houver. Link da planilha no fim.
