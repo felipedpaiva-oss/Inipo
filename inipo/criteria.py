@@ -117,7 +117,9 @@ def avaliar(listing: dict) -> dict:
     t_all = _norm(listing.get("text", "") + " " + listing.get("title", "") + " " + (listing.get("url") or ""))
     if tier == 0:
         motivos.append(f"zona fora ({z})")
-    if re.search(r"svizzera|balerna|chiasso|mendrisio|lugano|ticino", t_all):
+    # Só no título/endereço/URL: o texto de Sagnino costuma citar "vicinanze della Svizzera".
+    t_loc = _norm(listing.get("title", "") + " " + listing.get("address", "") + " " + (listing.get("url") or ""))
+    if re.search(r"svizzera|balerna|(?<!ponte )chiasso|mendrisio|lugano|ticino", t_loc):
         motivos.append("fora da Itália/zona (Suíça)")
     if re.search(r"posto letto|stanza in affitto|stanza matrimoniale|stanza singola|camera singola|camera doppia|uso foresteria|solo studenti|per studenti", t_all):
         motivos.append("quarto/posto letto ou restrito")

@@ -26,7 +26,9 @@ quartos, andar). Anúncios que passarem e não estiverem no relatório entram na
 ID: `1zscM4iaUmf8oN0a_QjYkl5TELJBu1LjlQThAqJt9ro4`, aba `Imóveis`, colunas A:V.
 1. `get_values` em `'Imóveis'!A2:A` → gravar um ID por linha em `ids.txt` (linhas vazias como linha vazia).
 2. `python -m inipo.sheet_rows ids.txt > changes.json`
-3. `append_values` em `'Imóveis'!A1` com `changes.append` (a coluna H é null: é fórmula).
+3. NÃO use `append_values` (ele insere linhas e desloca fórmulas). Use `update_values` em
+   `'Imóveis'!A{n}`, onde n = (número de linhas lidas em A2:A) + 2, com `changes.append`
+   (a coluna H vai null: é a ARRAYFORMULA do cabeçalho).
 4. Para cada linha em `set_inactive`, escrever `Não` na coluna S; em `set_active`, `Sim`.
 5. Nunca altere as colunas B (Status), T, U, V de linhas existentes, exceto no passo 5.
 
