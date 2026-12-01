@@ -29,7 +29,7 @@ Saídas:
   Sagnino, Civiglio, Camnago Volta, Brunate, Blevio. Fora: Monte Olimpino, Camerlata,
   Ponte Chiasso, Rebbio, Albate, Breccia, Prestino, Garzola, Muggiò, Tavernola, Cernobbio,
   comuni vizinhos de Lipomo.
-- **Preço**: aluguel + condomínio + aquecimento ≤ €1.400; se despesas não informadas, aluguel ≤ €1.100.
+- **Preço**: aluguel + condomínio + aquecimento ≤ €1.400 (≤ €1.600 somando a garagem paga à parte); se despesas não informadas, aluguel ≤ €1.100.
 - **Quartos**: mínimo 2 camere (trilocale ou maior). Banheiros: mín. 1.
 - **Andar**: sem elevador, no máximo 2º andar.
 - **Prioridade**: localização > mobiliado > preço > quartos > banheiros.

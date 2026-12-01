@@ -6,6 +6,7 @@ import unicodedata
 
 TETO_TOTAL = 1400        # aluguel + condomínio + aquecimento
 TETO_ALUGUEL_SEM_DESPESAS = 1100  # quando despesas não são informadas
+TETO_COM_GARAGEM = 1600  # aluguel + condomínio + aquecimento + garagem (definido em 01/12)
 MAX_PIANO_SEM_ELEVADOR = 2
 
 # Zonas: tier 3 = sonho, 2 = boa opção, 1 = aceitável, 0 = fora
@@ -166,6 +167,13 @@ def avaliar(listing: dict) -> dict:
                 motivos.append(f"aluguel €{price:.0f} > €{TETO_ALUGUEL_SEM_DESPESAS} sem despesas informadas")
             else:
                 verificar.append("despesas não informadas")
+        g_sit, g_preco = garagem(listing)
+        if g_preco:
+            base = price + (sp if sp is not None else 0)
+            if base + g_preco > TETO_COM_GARAGEM:
+                motivos.append(f"total com garagem €{base + g_preco:.0f} > €{TETO_COM_GARAGEM}")
+        elif g_sit == "à parte":
+            verificar.append("preço da garagem (à parte)")
     if locali is not None and locali < 3:
         motivos.append(f"{locali} locali")
     if camere is not None and camere < 2:

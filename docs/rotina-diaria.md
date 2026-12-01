@@ -39,14 +39,17 @@ Buscar no Gmail `in:sent newer_than:2d` e `from:noreply@immobiliare.it subject:(
 (e equivalentes dos outros portais). Se um e-mail enviado ou confirmação corresponder a um imóvel
 da planilha (link, endereço ou agência), mudar Status para `Contactado` e preencher W com a data. Respostas de agências (visita oferecida, imóvel alugado, valores de despesas) vão em X/Y; imóvel alugado vira `Descartado` com V = `Não`.
 
-## 6. Rascunhos de e-mail (somente quando houver dossier)
-Se `config/dossier.md` existir (modelo aprovado pelo usuário; `config/mensagem-modelo.md` é só proposta): para cada imóvel NOVO dentro dos critérios com e-mail da agência
-encontrado (site da agência ou anúncio), criar um rascunho no Gmail em italiano formal (Lei):
-apresentação curta + resumo do dossier, perguntas específicas sobre o imóvel (despesas de
-condomínio e aquecimento, disponibilidade a partir de quando, tipo de contrato, possibilidade de
-transferir a residência, escola/creche próxima, andar/elevador quando faltar) e, no fim, como
-agendar a visita. Nunca enviar. Mudar Status para `Rascunho criado`.
-Sem dossier: pular este passo.
+## 6. Rascunhos de e-mail
+Modelo aprovado pelo usuário: Google Doc `1etMSDqsN6ou4Wz9Fh1WmgQ0POqgkzLhBVXoE3AP8M24`
+("Casa em Como – modelo de mensagem para agências"), lido com Drive `read_file_content`.
+Os dados pessoais ficam só nesse Doc: nunca copiar para o repositório.
+
+Para cada imóvel NOVO dentro dos critérios que não seja duplicado de um já contactado:
+1. Procurar o e-mail da agência (site da agência via busca na web; o anúncio raramente traz).
+2. Criar rascunho no Gmail (`create_draft`) seguindo o modelo: preencher {indirizzo} e {link},
+   incluir as perguntas "(SE FALTAR)" só quando o anúncio não trouxer a informação. Destinatário
+   em branco se o e-mail não for encontrado (e dizer isso na notificação).
+3. Nunca enviar. Mudar Status para `Rascunho criado` e anotar em Y o link do rascunho.
 
 ## 7. Salvar
 ```bash
