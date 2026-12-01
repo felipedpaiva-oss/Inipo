@@ -44,7 +44,8 @@ Modelo aprovado pelo usuário: Google Doc `1etMSDqsN6ou4Wz9Fh1WmgQ0POqgkzLhBVXoE
 ("Casa em Como – modelo de mensagem para agências"), lido com Drive `read_file_content`.
 Os dados pessoais ficam só nesse Doc: nunca copiar para o repositório.
 
-Para cada imóvel NOVO dentro dos critérios que não seja duplicado de um já contactado:
+Para cada linha da planilha com Status `Interessa` (o usuário marca à mão; decidido em 01/12).
+Imóveis novos entram como `Novo` e NÃO recebem rascunho automático:
 1. Procurar o e-mail da agência (site da agência via busca na web; o anúncio raramente traz).
 2. Criar rascunho no Gmail (`create_draft`) seguindo o modelo: preencher {indirizzo} e {link},
    incluir as perguntas "(SE FALTAR)" só quando o anúncio não trouxer a informação. Destinatário
