@@ -189,7 +189,27 @@ def avaliar(listing: dict) -> dict:
         **listing,
         "zona": z, "zona_tier": tier, "locali": locali, "camere": camere,
         "arredato": arr, "spese": sp,
+        "garagem": garagem(listing)[0], "garagem_preco": garagem(listing)[1],
         "total_estimado": (price + sp) if (price and sp is not None) else None,
         "dentro": not motivos, "motivos": motivos, "verificar": verificar,
         "score": round(score, 1),
     }
+
+
+def garagem(listing: dict) -> tuple[str, float | None]:
+    """Retorna (situação, preço mensal à parte).
+
+    situação: "incluída", "à parte", "tem (confirmar)" ou "n/d".
+    """
+    t = _norm(listing.get("text", "") + " " + listing.get("details", ""))
+    m = re.search(r"(box|garage|autorimessa|posto auto)", t)
+    if not m:
+        return "n/d", None
+    win = t[max(0, m.start() - 80): m.end() + 120]
+    pm = re.search(r"(?:box|garage|autorimessa|posto auto)[^.€\d]{0,60}(?:€|euro)\s*(\d{2,3})\b|(\d{2,3})\s*(?:€|euro)[^.]{0,30}(?:box|garage|posto auto)", win)
+    if pm or re.search(r"a parte|separat|facoltativ|opzional|in aggiunta|extra", win):
+        price = float(pm.group(1) or pm.group(2)) if pm else None
+        return "à parte", price
+    if re.search(r"compres|inclus|completa la proposta|dotato di|con box|e box|box singolo|box doppio", win):
+        return "incluída", None
+    return "tem (confirmar)", None

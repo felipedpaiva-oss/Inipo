@@ -23,22 +23,24 @@ quartos, andar). Anúncios que passarem e não estiverem no relatório entram na
 "Alertas por e-mail" do relatório do dia e na planilha (passo 4), com Link = URL do portal.
 
 ## 4. Planilha "Casa em Como – acompanhamento"
-ID: `1zscM4iaUmf8oN0a_QjYkl5TELJBu1LjlQThAqJt9ro4`, aba `Imóveis`, colunas A:V.
+ID: `1zscM4iaUmf8oN0a_QjYkl5TELJBu1LjlQThAqJt9ro4`, aba `Imóveis`, colunas A:Y:
+A ID · B Status · C Prioridade · D Zona · E Endereço · F Aluguel · G Condomínio · H Aquecimento · I Garagem · J Garagem (€) · K Total (fórmula) · L m² · M Quartos · N Banheiros · O Mobiliado · P Andar · Q Agência · R Telefone · S Link · T A verificar · U Visto pela 1ª vez · V Ainda anunciado · W Contactado em · X Visita · Y Notas.
+O Total soma F+G+H+J. Quando um anúncio ou e-mail informar condomínio, aquecimento ou preço da garagem, preencha G, H, J.
 1. `get_values` em `'Imóveis'!A2:A` → gravar um ID por linha em `ids.txt` (linhas vazias como linha vazia).
 2. `python -m inipo.sheet_rows ids.txt > changes.json`
 3. NÃO use `append_values` (ele insere linhas e desloca fórmulas). Use `update_values` em
    `'Imóveis'!A{n}`, onde n = (número de linhas lidas em A2:A) + 2, com `changes.append`
-   (a coluna H vai null: é a ARRAYFORMULA do cabeçalho).
-4. Para cada linha em `set_inactive`, escrever `Não` na coluna S; em `set_active`, `Sim`.
-5. Nunca altere as colunas B (Status), T, U, V de linhas existentes, exceto no passo 5.
+   (a coluna K vai null: é a ARRAYFORMULA do cabeçalho).
+4. Para cada linha em `set_inactive`, escrever `Não` na coluna V; em `set_active`, `Sim`.
+5. Nunca altere as colunas B (Status), D (Zona), W, X, Y de linhas existentes, exceto no passo 5. O usuário edita a planilha à mão; respeite.
 
 ## 5. Detectar contatos enviados
 Buscar no Gmail `in:sent newer_than:2d` e `from:noreply@immobiliare.it subject:("Messaggio inviato" OR "Richiesta") newer_than:2d`
 (e equivalentes dos outros portais). Se um e-mail enviado ou confirmação corresponder a um imóvel
-da planilha (link, endereço ou agência), mudar Status para `Contactado` e preencher T com a data.
+da planilha (link, endereço ou agência), mudar Status para `Contactado` e preencher W com a data. Respostas de agências (visita oferecida, imóvel alugado, valores de despesas) vão em X/Y; imóvel alugado vira `Descartado` com V = `Não`.
 
 ## 6. Rascunhos de e-mail (somente quando houver dossier)
-Se `config/dossier.md` existir: para cada imóvel NOVO dentro dos critérios com e-mail da agência
+Se `config/dossier.md` existir (modelo aprovado pelo usuário; `config/mensagem-modelo.md` é só proposta): para cada imóvel NOVO dentro dos critérios com e-mail da agência
 encontrado (site da agência ou anúncio), criar um rascunho no Gmail em italiano formal (Lei):
 apresentação curta + resumo do dossier, perguntas específicas sobre o imóvel (despesas de
 condomínio e aquecimento, disponibilidade a partir de quando, tipo de contrato, possibilidade de
@@ -51,7 +53,10 @@ Sem dossier: pular este passo.
 git add data reports && git commit -m "Busca diária AAAA-MM-DD" && git push origin claude/property-search-agent-como-q40kg2
 ```
 
-## 8. Notificar
+## 8. Página
+A página https://claude.ai/artifact/LaW2Kpc5BTKLn4rmhACHPj lê a planilha ao vivo; não precisa republicar.
+
+## 9. Notificar
 - Enviar PushNotification (até 200 caracteres): "Casa Como: N novos (melhor: zona €preço m²). M rascunhos." ou "Casa Como: nada novo hoje."
 - Responder na conversa com a lista dos NOVOS dentro dos critérios (zona, total/aluguel, m², quartos,
   banheiros, mobiliado, andar, link) e as falhas, se houver. Link da planilha no fim.

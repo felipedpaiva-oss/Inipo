@@ -5,8 +5,8 @@ Uso:
 
 `ids.txt` contém os IDs da coluna A da aba "Imóveis" a partir da linha 2 (um por
 linha, na mesma ordem; linhas vazias permitidas). A saída diz:
-  - append: linhas novas (A:V) para imóveis dentro dos critérios que ainda não estão na planilha
-  - set_inactive / set_active: números de linha cuja coluna S ("Ainda anunciado") deve mudar
+  - append: linhas novas (A:Y) para imóveis dentro dos critérios que ainda não estão na planilha
+  - set_inactive / set_active: números de linha cuja coluna V ("Ainda anunciado") deve mudar
 """
 from __future__ import annotations
 
@@ -32,8 +32,11 @@ def row(e: dict) -> list:
         e.get("zona") or "",
         e.get("address") or "",
         e.get("price") if e.get("price") else "",
-        e.get("spese") if e.get("spese") is not None else "",
-        None,  # H é fórmula (ARRAYFORMULA no cabeçalho)
+        e.get("spese") if e.get("spese") is not None else "",   # G condomínio
+        "",                                                       # H aquecimento
+        e.get("garagem") or "n/d",                                # I garagem
+        e.get("garagem_preco") if e.get("garagem_preco") else "", # J garagem (€)
+        None,  # K é fórmula (ARRAYFORMULA no cabeçalho)
         e.get("mq") or "",
         e.get("camere") if e.get("camere") is not None else "",
         e.get("bagni") if e.get("bagni") is not None else "",
