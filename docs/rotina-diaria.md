@@ -37,7 +37,7 @@ O Total soma F+G+H+J. Quando um anúncio ou e-mail informar condomínio, aquecim
 ## 5. Detectar contatos enviados
 Buscar no Gmail `in:sent newer_than:2d` e `from:noreply@immobiliare.it subject:("Messaggio inviato" OR "Richiesta") newer_than:2d`
 (e equivalentes dos outros portais). Se um e-mail enviado ou confirmação corresponder a um imóvel
-da planilha (link, endereço ou agência), mudar Status para `Contactado` e preencher W com a data. Respostas de agências (visita oferecida, imóvel alugado, valores de despesas) vão em X/Y; imóvel alugado vira `Descartado` com V = `Não`.
+da planilha (link, endereço ou agência), mudar Status para `Contactado` e preencher W com a data. Respostas de agências (visita oferecida, imóvel alugado, valores de despesas) vão em X/Y; imóvel alugado vira `Descartado` com V = `Não`. Imóvel com proposta de outra pessoa ("opzionato", "under offer", "in trattativa") NÃO muda de status: só anotar em Y. Ele só sai (Descartado) quando o anúncio sair do ar ou a agência confirmar que a proposta foi aceita.
 
 ## 6. Rascunhos de e-mail
 Modelo aprovado pelo usuário: Google Doc `1etMSDqsN6ou4Wz9Fh1WmgQ0POqgkzLhBVXoE3AP8M24`
