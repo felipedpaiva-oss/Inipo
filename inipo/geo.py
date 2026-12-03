@@ -28,11 +28,17 @@ def reverse(lat: float, lon: float) -> dict:
     wait = 1.2 - (time.time() - _last)
     if wait > 0:
         time.sleep(wait)
-    r = requests.get("https://nominatim.openstreetmap.org/reverse",
-                     params={"lat": lat, "lon": lon, "format": "jsonv2", "zoom": 17, "addressdetails": 1},
-                     headers={"User-Agent": UA}, timeout=30)
-    _last = time.time()
-    a = r.json().get("address", {}) if r.ok else {}
+    try:
+        r = requests.get("https://nominatim.openstreetmap.org/reverse",
+                         params={"lat": lat, "lon": lon, "format": "jsonv2", "zoom": 17, "addressdetails": 1},
+                         headers={"User-Agent": UA}, timeout=30)
+        _last = time.time()
+        a = r.json().get("address", {}) if r.ok else None
+    except (requests.RequestException, ValueError):
+        _last = time.time()
+        a = None
+    if a is None:  # falha temporária: não grava no cache, zona fica "a confirmar"
+        return {}
     cache[key] = a
     os.makedirs(os.path.dirname(CACHE), exist_ok=True)
     json.dump(cache, open(CACHE, "w"), ensure_ascii=False, indent=0)
