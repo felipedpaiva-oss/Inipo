@@ -128,6 +128,8 @@ def avaliar(listing: dict) -> dict:
         motivos.append("não residencial")
     if re.search(r"casa vacanz|affitti? brev|per vacanza|uso turistic|locazione turistic|affitto turistic|short.?term|holiday|settimanal|\bcin\b|\bcir\b|airbnb|soggiorni|-bull-", t_all):
         motivos.append("aluguel turístico/curto (sem residência)")
+    if "prezzo riservato" in t_all:
+        motivos.append("preço sob consulta (prezzo riservato)")
     if re.search(r"proponiamo in vendita|in vendita appartamento|vendesi", t_all):
         motivos.append("anúncio de venda")
     if re.search(r"\bun ufficio\b|uso ufficio|ad uso ufficio|cielo.terra", t_all):
@@ -141,7 +143,11 @@ def avaliar(listing: dict) -> dict:
     addr = _norm(listing.get("address", "") + " " + listing.get("title", ""))
     desc_fora = [q for q in QUARTIERI_COMO_FORA if re.search(r"\b" + re.escape(_norm(q)) + r"\b", addr + " " + t_all[:1500])]
     if desc_fora and tier > 0 and listing.get("comune_query") == "como":
-        motivos.append(f"endereço/texto cita zona excluída ({desc_fora[0]})")
+        # Endereço do anúncio diz zona excluída: exclui. Só o texto diz (e o mapa discorda): verificar.
+        if any(re.search(r"\b" + re.escape(_norm(q)) + r"\b", addr) for q in desc_fora):
+            motivos.append(f"endereço cita zona excluída ({desc_fora[0]})")
+        else:
+            verificar.append(f"texto cita {desc_fora[0]}, mapa indica {z}: confirmar zona")
     if re.search(r"fino al \d\d/\d\d/20(1\d|2[0-5])|\b2025\b", _norm(listing.get("date", ""))) or re.search(r"fino al \d\d/\d\d/20(1\d|2[0-5])", t_all):
         motivos.append("anúncio antigo/desatualizado")
     if re.search(r"rent to buy|affitto con riscatto", t_all):

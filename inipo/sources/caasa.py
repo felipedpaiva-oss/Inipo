@@ -109,7 +109,8 @@ def parse_cards(html: str, comune: str, tipologia: str) -> list[dict]:
         full = it.get_text(" ", strip=True)
         piano_m = re.search(r"piano:\s*([^|]+)", details)
         bagni_m = re.search(r"bagni:\s*(\d+)", details)
-        price = offer.get("price") or _num(txt(".result-item__price"))
+        ptxt = txt(".result-item__price")
+        price = offer.get("price") or (_num(ptxt.split("€")[0]) if "€" in ptxt and "riservato" not in ptxt.lower() else None)
         out.append({
             "id": f"caasa:{lid}",
             "source": "caasa",

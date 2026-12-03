@@ -2809,11 +2809,11 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "endereço/texto cita zona excluída (ponte chiasso)",
    "2 locali",
    "1 quarto"
   ],
   "verificar": [
+   "texto cita ponte chiasso, mapa indica Sagnino: confirmar zona",
    "despesas não informadas",
    "preço da garagem (à parte)"
   ],
@@ -3112,7 +3112,7 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "endereço/texto cita zona excluída (tavernola)",
+   "endereço cita zona excluída (tavernola)",
    "30 m² (pequeno demais p/ 2 quartos)",
    "1 locali",
    "0 quarto"
@@ -6042,7 +6042,7 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "endereço/texto cita zona excluída (tavernola)",
+   "endereço cita zona excluída (monte olimpino)",
    "50 m² (pequeno demais p/ 2 quartos)",
    "2 locali",
    "1 quarto"
@@ -6943,7 +6943,7 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "endereço/texto cita zona excluída (tavernola)",
+   "endereço cita zona excluída (tavernola)",
    "45 m² (pequeno demais p/ 2 quartos)",
    "1 locali",
    "0 quarto"
@@ -7359,7 +7359,8 @@
   "dentro": false,
   "motivos": [
    "quarto/posto letto ou restrito",
-   "aluguel turístico/curto (sem residência)"
+   "aluguel turístico/curto (sem residência)",
+   "preço sob consulta (prezzo riservato)"
   ],
   "verificar": [
    "preço n/d",
@@ -7409,7 +7410,8 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "aluguel turístico/curto (sem residência)"
+   "aluguel turístico/curto (sem residência)",
+   "preço sob consulta (prezzo riservato)"
   ],
   "verificar": [
    "preço n/d",
@@ -8867,7 +8869,7 @@
   "dentro": false,
   "motivos": [
    "texto cita outro comune (cernobbio)",
-   "endereço/texto cita zona excluída (tavernola)",
+   "endereço cita zona excluída (tavernola)",
    "aluguel €1350 > €1100 sem despesas informadas"
   ],
   "verificar": [
@@ -11281,10 +11283,10 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "endereço/texto cita zona excluída (cernobbio)",
    "aluguel €2200 > €1100 sem despesas informadas"
   ],
   "verificar": [
+   "texto cita cernobbio, mapa indica Villa Olmo: confirmar zona",
    "confirmar quartiere",
    "andar/elevador (3)"
   ],
@@ -11638,6 +11640,7 @@
   "dentro": false,
   "motivos": [
    "zona fora (Monte Olimpino)",
+   "preço sob consulta (prezzo riservato)",
    "plataforma de curta temporada"
   ],
   "verificar": [
@@ -12767,7 +12770,8 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "não residencial"
+   "não residencial",
+   "preço sob consulta (prezzo riservato)"
   ],
   "verificar": [
    "preço n/d",
@@ -14088,7 +14092,8 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "quarto/posto letto ou restrito"
+   "quarto/posto letto ou restrito",
+   "preço sob consulta (prezzo riservato)"
   ],
   "verificar": [
    "confirmar quartiere",
@@ -15712,7 +15717,8 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "zona fora (Muggio)"
+   "zona fora (Muggio)",
+   "preço sob consulta (prezzo riservato)"
   ],
   "verificar": [
    "preço n/d",
@@ -16687,11 +16693,10 @@
   "garagem": "n/d",
   "garagem_preco": null,
   "total_estimado": null,
-  "dentro": false,
-  "motivos": [
-   "endereço/texto cita zona excluída (monte olimpino)"
-  ],
+  "dentro": true,
+  "motivos": [],
   "verificar": [
+   "texto cita monte olimpino, mapa indica San Bartolomeo: confirmar zona",
    "despesas não informadas"
   ],
   "score": 165.5,
@@ -20081,10 +20086,10 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "endereço/texto cita zona excluída (cernobbio)",
    "aluguel €1800 > €1100 sem despesas informadas"
   ],
   "verificar": [
+   "texto cita cernobbio, mapa indica San Giuliano: confirmar zona",
    "confirmar quartiere",
    "andar/elevador (andar n/d)"
   ],
@@ -21803,10 +21808,10 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "endereço/texto cita zona excluída (cernobbio)",
    "aluguel €1800 > €1100 sem despesas informadas"
   ],
   "verificar": [
+   "texto cita cernobbio, mapa indica Como (zona não identificada): confirmar zona",
    "confirmar quartiere",
    "nº de quartos n/d",
    "andar/elevador (andar n/d)"
@@ -22564,7 +22569,7 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "endereço/texto cita zona excluída (garzola)"
+   "endereço cita zona excluída (garzola)"
   ],
   "verificar": [
    "confirmar quartiere",
@@ -23266,7 +23271,7 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "endereço/texto cita zona excluída (garzola)",
+   "endereço cita zona excluída (garzola)",
    "2 locali",
    "1 quarto"
   ],
@@ -24036,6 +24041,7 @@
   "motivos": [
    "zona fora (Breccia)",
    "quarto/posto letto ou restrito",
+   "preço sob consulta (prezzo riservato)",
    "preço €122 suspeito (quarto/box?)"
   ],
   "verificar": [
@@ -26068,12 +26074,12 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "endereço/texto cita zona excluída (camerlata)",
    "27 m² (pequeno demais p/ 2 quartos)",
    "1 locali",
    "0 quarto"
   ],
   "verificar": [
+   "texto cita camerlata, mapa indica San Rocco: confirmar zona",
    "despesas não informadas"
   ],
   "score": 145.5,
@@ -28683,6 +28689,7 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
+   "preço sob consulta (prezzo riservato)",
    "preço €73 suspeito (quarto/box?)"
   ],
   "verificar": [
@@ -30742,12 +30749,12 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "endereço/texto cita zona excluída (camerlata)",
    "50 m² (pequeno demais p/ 2 quartos)",
    "2 locali",
    "1 quarto"
   ],
   "verificar": [
+   "texto cita camerlata, mapa indica Como (zona não identificada): confirmar zona",
    "confirmar quartiere",
    "despesas não informadas",
    "andar/elevador (andar n/d)"
@@ -31451,12 +31458,12 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "endereço/texto cita zona excluída (camerlata)",
    "35 m² (pequeno demais p/ 2 quartos)",
    "1 locali",
    "0 quarto"
   ],
   "verificar": [
+   "texto cita camerlata, mapa indica Como (zona não identificada): confirmar zona",
    "confirmar quartiere",
    "despesas não informadas",
    "andar/elevador (andar n/d)"
@@ -32555,6 +32562,7 @@
   "dentro": false,
   "motivos": [
    "fora da Itália/zona (Suíça)",
+   "preço sob consulta (prezzo riservato)",
    "rent to buy",
    "preço €90 suspeito (quarto/box?)"
   ],
@@ -32950,6 +32958,7 @@
   "dentro": false,
   "motivos": [
    "fora da Itália/zona (Suíça)",
+   "preço sob consulta (prezzo riservato)",
    "rent to buy",
    "preço €90 suspeito (quarto/box?)"
   ],
@@ -34202,13 +34211,13 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "endereço/texto cita zona excluída (camerlata)",
    "anúncio antigo/desatualizado",
    "28 m² (pequeno demais p/ 2 quartos)",
    "1 locali",
    "0 quarto"
   ],
   "verificar": [
+   "texto cita camerlata, mapa indica Como (zona não identificada): confirmar zona",
    "confirmar quartiere",
    "despesas não informadas",
    "andar/elevador (andar n/d)"
@@ -34764,6 +34773,7 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
+   "preço sob consulta (prezzo riservato)",
    "preço €75 suspeito (quarto/box?)"
   ],
   "verificar": [
@@ -35827,6 +35837,7 @@
   "dentro": false,
   "motivos": [
    "zona fora (Rebbio)",
+   "preço sob consulta (prezzo riservato)",
    "aluguel €1400 > €1100 sem despesas informadas"
   ],
   "verificar": [
@@ -36882,6 +36893,7 @@
   "dentro": false,
   "motivos": [
    "não residencial",
+   "preço sob consulta (prezzo riservato)",
    "anúncio antigo/desatualizado"
   ],
   "verificar": [
@@ -37126,10 +37138,10 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "endereço/texto cita zona excluída (tavernola)",
    "quartos n/d e só 55 m² (provável bilocale)"
   ],
   "verificar": [
+   "texto cita tavernola, mapa indica Sagnino: confirmar zona",
    "despesas não informadas"
   ],
   "score": 150.5,
@@ -37176,7 +37188,7 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "endereço/texto cita zona excluída (tavernola)",
+   "endereço cita zona excluída (tavernola)",
    "aluguel €30000 > €1100 sem despesas informadas"
   ],
   "verificar": [
@@ -37527,7 +37539,8 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "quarto/posto letto ou restrito"
+   "quarto/posto letto ou restrito",
+   "preço sob consulta (prezzo riservato)"
   ],
   "verificar": [
    "preço n/d",
@@ -37628,6 +37641,7 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
+   "preço sob consulta (prezzo riservato)",
    "não residencial / propriedade inteira"
   ],
   "verificar": [
@@ -37933,7 +37947,7 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "endereço/texto cita zona excluída (tavernola)",
+   "endereço cita zona excluída (tavernola)",
    "aluguel €30000 > €1100 sem despesas informadas"
   ],
   "verificar": [
@@ -40037,7 +40051,7 @@
   "text": "appartamento in affitto a Como mer 29 luglio 2026 900 € mese | m² 86 prezzo al m²: 10,5 €/m² Muggiò, Como Proposto da: Solo Affitti Como bagni: 2 zona OMI: D4 con balcone arredato appartamento Muggiò 900 € mese COMO - MUGGIÒ | AMPIO TRILOCALE CON DUE BALCONI, BOX E POSTO AUTO In una delle zone piÃ¹ tranquille di MuggiÃ², all'interno di un contesto ben curato con ampio cortile condominiale, proponiamo in locazione un luminoso trilocale di circa 86 mq, situato al secondo piano di una piccola palazzina di sole 8 u […] LEGGI ANCORA ALTRE FONTI NOVITA' ESCLUSIVA: NOVITA': VALUTA questo immobile Leggi l' L' Opinione di Caasa ® Aggiungi ai preferiti Aggiunto ai preferiti Segnala un problema su questo annuncio prezzo medio appartamento in zona OMI D4 : 12,7 €/m² prezzo medio trivano in zona OMI D4 : 9,9 €/m²",
   "photo": "https://cdn.caasa.it/s3/r/3313/6607a8b8/0-8.jpg",
   "geo_suburb": "Muggiò",
-  "zona": "Muggiò",
+  "zona": "Muggio",
   "zona_tier": 0,
   "locali": 3,
   "camere": 2,
@@ -40046,7 +40060,7 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "zona fora (Muggiò)"
+   "zona fora (Muggio)"
   ],
   "verificar": [
    "despesas não informadas",
@@ -40200,7 +40214,7 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "endereço/texto cita zona excluída (garzola)"
+   "endereço cita zona excluída (garzola)"
   ],
   "verificar": [
    "confirmar quartiere",
@@ -44039,11 +44053,11 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "endereço/texto cita zona excluída (ponte chiasso)",
    "2 locali",
    "1 quarto"
   ],
   "verificar": [
+   "texto cita ponte chiasso, mapa indica Sagnino: confirmar zona",
    "despesas não informadas",
    "preço da garagem (à parte)"
   ],
@@ -45499,9 +45513,10 @@
   "total_estimado": null,
   "dentro": false,
   "motivos": [
-   "endereço/texto cita zona excluída (cernobbio)"
+   "preço sob consulta (prezzo riservato)"
   ],
   "verificar": [
+   "texto cita cernobbio, mapa indica Vico: confirmar zona",
    "confirmar quartiere",
    "despesas não informadas",
    "nº de quartos n/d",
