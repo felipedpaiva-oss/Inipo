@@ -24,7 +24,7 @@ quartos, andar). Anúncios que passarem e não estiverem no relatório entram na
 
 ## 4. Planilha "Casa em Como – acompanhamento"
 ID: `1zscM4iaUmf8oN0a_QjYkl5TELJBu1LjlQThAqJt9ro4`, aba `Imóveis`, colunas A:Y:
-A ID · B Status · C Prioridade · D Zona · E Endereço · F Aluguel · G Condomínio · H Aquecimento · I Garagem · J Garagem (€) · K Total (fórmula) · L m² · M Quartos · N Banheiros · O Mobiliado · P Andar · Q Agência · R Telefone · S Link · T A verificar · U Visto pela 1ª vez · V Ainda anunciado · W Contactado em · X Visita · Y Notas.
+A ID · B Status · C Prioridade · D Zona · E Endereço · F Aluguel · G Condomínio · H Aquecimento · I Garagem · J Garagem (€) · K Total (fórmula) · L m² · M Quartos · N Banheiros · O Mobiliado · P Andar · Q Agência · R Telefone · S Link · T A verificar · U Visto pela 1ª vez · V Ainda anunciado · W Contactado em · X Visita · Y Notas · Z Foto.
 O Total soma F+G+H+J. Quando um anúncio ou e-mail informar condomínio, aquecimento ou preço da garagem, preencha G, H, J.
 1. `get_values` em `'Imóveis'!A2:A` → gravar um ID por linha em `ids.txt` (linhas vazias como linha vazia).
 2. `python -m inipo.sheet_rows ids.txt > changes.json`
@@ -57,7 +57,13 @@ Imóveis novos entram como `Novo` e NÃO recebem rascunho automático:
 git add data reports && git commit -m "Busca diária AAAA-MM-DD" && git push origin claude/property-search-agent-como-q40kg2
 ```
 
-## 8. Página
+## 8. Página e fotos
+Para cada linha com Status de acompanhamento (Interessa, Rascunho criado, Contactado, Visita marcada,
+Visitado, Proposta) e coluna Z vazia: pegar o campo `photo` do anúncio em data/listings.json (pelo ID,
+ver inipo/sheet_rows.short_id), baixar a imagem (cdn.caasa.it) para o scratchpad, enviar com
+Artifact publish `asset: true` para https://claude.ai/artifact/LaW2Kpc5BTKLn4rmhACHPj e escrever o
+`/_blob/<id>` retornado na coluna Z. ATENÇÃO: o usuário reordena as linhas; sempre localizar a linha
+pelo ID (coluna A) lido imediatamente antes de escrever, nunca reaproveitar números de linha antigos.
 A página https://claude.ai/artifact/LaW2Kpc5BTKLn4rmhACHPj lê a planilha ao vivo; não precisa republicar.
 
 ## 9. Notificar
