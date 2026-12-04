@@ -128,6 +128,8 @@ def avaliar(listing: dict) -> dict:
         motivos.append("não residencial")
     if re.search(r"casa vacanz|affitti? brev|per vacanza|uso turistic|locazione turistic|affitto turistic|short.?term|holiday|settimanal|\bcin\b|\bcir\b|airbnb|soggiorni|-bull-", t_all):
         motivos.append("aluguel turístico/curto (sem residência)")
+    if re.search(r"(?:max|massimo|massima durata|non oltre|fino a)\s*(?:di\s*)?(?:1|2|3|4|5|6|un|due|tre|quattro|cinque|sei)\s*mes[ei]", t_all):
+        motivos.append("contrato curto (até 6 meses): não permite residência")
     if "prezzo riservato" in t_all:
         motivos.append("preço sob consulta (prezzo riservato)")
     if re.search(r"proponiamo in vendita|in vendita appartamento|vendesi", t_all):
