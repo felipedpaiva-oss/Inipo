@@ -57,7 +57,7 @@ def locali_e_camere(listing: dict) -> tuple[int | None, int | None]:
     t = _norm(listing.get("text", "") + " " + listing.get("title", "") + " " + (listing.get("url") or "").replace("-", " "))
     locali = listing.get("locali_tipologia")
     if locali is None:
-        for pat, n in [(r"monolocal", 1), (r"bilocal", 2), (r"trilocal", 3), (r"quadrilocal", 4),
+        for pat, n in [(r"monovano", 1), (r"\bbivano", 2), (r"\btrivano", 3), (r"quadrivano", 4), (r"monolocal", 1), (r"bilocal", 2), (r"trilocal", 3), (r"quadrilocal", 4),
                        (r"pentalocal|cinque locali|5 locali", 5), (r"\b4 locali|quattro locali", 4),
                        (r"\b3 locali|tre locali", 3), (r"\b2 locali|due locali", 2)]:
             if re.search(pat, t):
