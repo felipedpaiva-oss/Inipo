@@ -1,4 +1,4 @@
-# Rotina diária (executada pela tarefa agendada às 5:39, horário de Brasília)
+# Rotina diária (executada pela tarefa agendada às 6:45, horário de Brasília, depois dos alertas dos portais das ~6:30)
 
 Siga os passos em ordem. Se um passo falhar, continue os seguintes e relate a falha na notificação.
 
