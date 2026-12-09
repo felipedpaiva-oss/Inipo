@@ -7629,5 +7629,32 @@
 "postcode": "22100",
 "country": "Italia",
 "country_code": "it"
+},
+"45.82020,9.06218": {
+"road": "Via Gaspare Rosales",
+"neighbourhood": "Roncate",
+"hamlet": "Cardano",
+"village": "Tavernola",
+"city": "Como",
+"county": "Como",
+"ISO3166-2-lvl6": "IT-CO",
+"region": "Lombardia",
+"ISO3166-2-lvl4": "IT-25",
+"postcode": "22100",
+"country": "Italia",
+"country_code": "it"
+},
+"45.81140,9.08399": {
+"road": "Via Maestri Comacini",
+"neighbourhood": "Città murata",
+"suburb": "Sant'Agostino",
+"city": "Como",
+"county": "Como",
+"ISO3166-2-lvl6": "IT-CO",
+"region": "Lombardia",
+"ISO3166-2-lvl4": "IT-25",
+"postcode": "22100",
+"country": "Italia",
+"country_code": "it"
 }
 }
