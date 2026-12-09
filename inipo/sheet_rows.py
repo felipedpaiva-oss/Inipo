@@ -45,7 +45,7 @@ def row(e: dict) -> list:
         e.get("agency") or "",
         ("'" + e["agency_phone"]) if e.get("agency_phone") else "",
         e.get("url") or "",
-        "; ".join(e.get("verificar", []) + ([f"também em {u}" for u in e.get("dup_urls", [])])),
+        "; ".join(e.get("verificar", []) + ([f"também em {u}" for u in e.get("dup_urls", []) if u])),
         e.get("first_seen") or "",
         "Sim",
         "",
@@ -62,7 +62,7 @@ def main(ids_path: str) -> None:
                            key=lambda e: -e["score"]))
     known = set(existing)
     for e in dentro:  # duplicados também contam como já conhecidos
-        for u in e.get("dup_urls", []):
+        for u in filter(None, e.get("dup_urls", [])):
             if short_id(u) in known:
                 known.add(short_id(e.get("url") or e["id"]))
     append = [row(e) for e in dentro if short_id(e.get("url") or e["id"]) not in known]

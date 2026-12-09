@@ -77,10 +77,19 @@ def _float(v) -> float | None:
 
 
 def _original_url(href: str | None) -> str | None:
-    if not href or "ClickTag" not in href:
-        return href
+    """Link original do anúncio, decodificado do parâmetro `url` do ClickTag (sem visitá-lo).
+    Desde 09/12/2026 o Caasa nem sempre inclui esse parâmetro: aí retorna None."""
+    if not href:
+        return None
+    if "ClickTag" not in href:
+        return href if href.startswith("http") else None
     q = parse_qs(urlparse(href).query)
     return q.get("url", [None])[0]
+
+
+def _canonical(it) -> str | None:
+    fav = it.select_one("[data-canonical]")
+    return (BASE + fav["data-canonical"]) if fav and fav.get("data-canonical", "").startswith("/") else None
 
 
 def parse_cards(html: str, comune: str, tipologia: str) -> list[dict]:
@@ -118,7 +127,7 @@ def parse_cards(html: str, comune: str, tipologia: str) -> list[dict]:
             "tipologia": tipologia,
             "locali_tipologia": TIPOLOGIE.get(tipologia),
             "title": title_a.get_text(strip=True) if title_a else "",
-            "url": _original_url(title_a.get("href")) if title_a else None,
+            "url": (_original_url(title_a.get("href")) if title_a else None) or _canonical(it),
             "other_urls": [u for u in sources if u],
             "date": txt(".result-item__date"),
             "price": float(price) if price else None,

@@ -43,11 +43,18 @@ def main() -> None:
     today = dt.date.today().isoformat()
     db = _load_db()
     evaluated = [criteria.avaliar(x) for x in collect()]
+    # O Caasa às vezes deixa de expor o link original: reaproveita a chave/link já
+    # conhecidos pelo ID estável do Caasa, para não "trocar" o anúncio de identidade.
+    by_caasa_id = {e.get("id"): k for k, e in db.items() if e.get("id")}
     current = set()
     for e in evaluated:
-        key = e.get("url") or e["id"]
+        old_key = by_caasa_id.get(e["id"])
+        if old_key and (not e.get("url") or "caasa.it" in (e.get("url") or "")):
+            e["url"] = db[old_key].get("url") or e.get("url")
+        key = old_key if old_key and e.get("url") == db[old_key].get("url") else (e.get("url") or e["id"])
         current.add(key)
         prev = db.get(key)
+        e.pop("removed_on", None)
         e["first_seen"] = prev["first_seen"] if prev else today
         e["last_seen"] = today
         e["novo"] = prev is None
