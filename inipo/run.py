@@ -60,8 +60,23 @@ def main() -> None:
         e["novo"] = prev is None
         e["active"] = True
         db[key] = e
+    # Proteção: se uma fonte inteira (domínio do link) quase sumiu de um dia para o
+    # outro, é o agregador que deixou de trazê-la (ex.: Idealista em 11/12/2026),
+    # não os anúncios que saíram do ar. Nesse caso não marca como removidos.
+    import re as _re
+    dom = lambda u: _re.sub(r"https?://(www\.)?", "", u or "").split("/")[0]
+    before, after = {}, {}
+    for key, e in db.items():
+        if e.get("active"):
+            before[dom(e.get("url"))] = before.get(dom(e.get("url")), 0) + 1
+            if key in current:
+                after[dom(e.get("url"))] = after.get(dom(e.get("url")), 0) + 1
+    fonte_sumiu = {d for d, n in before.items() if n >= 20 and after.get(d, 0) < 0.3 * n}
     for key, e in db.items():
         if key not in current and e.get("active"):
+            if dom(e.get("url")) in fonte_sumiu:
+                e["fonte_ausente_desde"] = e.get("fonte_ausente_desde") or today
+                continue
             e["active"] = False
             e["removed_on"] = today
     os.makedirs(os.path.dirname(DATA), exist_ok=True)

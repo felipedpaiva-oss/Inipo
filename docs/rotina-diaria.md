@@ -16,6 +16,10 @@ python -m inipo.run     # ~10 min; gera data/listings.json e reports/AAAA-MM-DD.
 Se o Caasa responder 403/429 ou o número de anúncios ativos cair mais de 50% em relação ao dia
 anterior, NÃO marque anúncios como removidos na planilha (passo 4) e avise na notificação.
 
+Desde 11/12/2026 o Caasa deixou de trazer os anúncios do Idealista. O run.py não marca como
+removidos os anúncios de uma fonte que sumiu inteira (campo `fonte_ausente_desde`); avise o usuário
+se isso acontecer com outra fonte.
+
 ## 3. Alertas dos portais no Gmail
 Buscar `from:(immobiliare.it OR idealista.com OR idealista.it OR casa.it OR subito.it OR wikicasa.it) newer_than:1d -subject:("Messaggio inviato" OR "Richiesta")`.
 Ler cada alerta, extrair os anúncios e aplicar os critérios de `inipo/criteria.py` (zona, preço,
