@@ -8433,5 +8433,31 @@
 "postcode": "22100",
 "country": "Italia",
 "country_code": "it"
+},
+"45.80284,9.08472": {
+"road": "Via Italia Libera",
+"neighbourhood": "Sant'Abbondio",
+"suburb": "San Bartolomeo",
+"city": "Como",
+"county": "Como",
+"ISO3166-2-lvl6": "IT-CO",
+"region": "Lombardia",
+"ISO3166-2-lvl4": "IT-25",
+"postcode": "22100",
+"country": "Italia",
+"country_code": "it"
+},
+"45.80780,9.07763": {
+"road": "Via Gerolamo Borsieri",
+"neighbourhood": "San Giovanni",
+"suburb": "Sant'Agostino",
+"city": "Como",
+"county": "Como",
+"ISO3166-2-lvl6": "IT-CO",
+"region": "Lombardia",
+"ISO3166-2-lvl4": "IT-25",
+"postcode": "22100",
+"country": "Italia",
+"country_code": "it"
 }
 }
