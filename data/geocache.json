@@ -8685,5 +8685,55 @@
 "postcode": "22034",
 "country": "Italia",
 "country_code": "it"
+},
+"45.83190,9.04430": {
+"road": "Via Papa Pio Undicesimo",
+"neighbourhood": "Soldo",
+"suburb": "Sagnino",
+"city": "Como",
+"county": "Como",
+"ISO3166-2-lvl6": "IT-CO",
+"region": "Lombardia",
+"ISO3166-2-lvl4": "IT-25",
+"postcode": "22026",
+"country": "Italia",
+"country_code": "it"
+},
+"45.81180,9.07800": {
+"road": "Via Giulio Rubini",
+"neighbourhood": "Lungolago",
+"suburb": "Sant'Agostino",
+"city": "Como",
+"county": "Como",
+"ISO3166-2-lvl6": "IT-CO",
+"region": "Lombardia",
+"ISO3166-2-lvl4": "IT-25",
+"postcode": "22100",
+"country": "Italia",
+"country_code": "it"
+},
+"45.79050,9.07810": {
+"road": "Via Alebbio",
+"suburb": "Rebbio",
+"city": "Como",
+"county": "Como",
+"ISO3166-2-lvl6": "IT-CO",
+"region": "Lombardia",
+"ISO3166-2-lvl4": "IT-25",
+"postcode": "22100",
+"country": "Italia",
+"country_code": "it"
+},
+"45.78250,9.08411": {
+"road": "Via Belvedere",
+"suburb": "Acquanera",
+"city": "Como",
+"county": "Como",
+"ISO3166-2-lvl6": "IT-CO",
+"region": "Lombardia",
+"ISO3166-2-lvl4": "IT-25",
+"postcode": "22100",
+"country": "Italia",
+"country_code": "it"
 }
 }
