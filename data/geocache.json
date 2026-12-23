@@ -8880,5 +8880,57 @@
 "postcode": "22100",
 "country": "Italia",
 "country_code": "it"
+},
+"45.78790,9.08170": {
+"road": "Via Giovanni Battista Scalabrini",
+"suburb": "Camerlata",
+"city": "Como",
+"county": "Como",
+"ISO3166-2-lvl6": "IT-CO",
+"region": "Lombardia",
+"ISO3166-2-lvl4": "IT-25",
+"postcode": "22100",
+"country": "Italia",
+"country_code": "it"
+},
+"45.83320,9.03930": {
+"road": "Via San Felice",
+"neighbourhood": "Casetta",
+"suburb": "Ponte Chiasso",
+"city": "Como",
+"county": "Como",
+"ISO3166-2-lvl6": "IT-CO",
+"region": "Lombardia",
+"ISO3166-2-lvl4": "IT-25",
+"postcode": "22026",
+"country": "Italia",
+"country_code": "it"
+},
+"45.80180,9.08148": {
+"road": "Via Regina Teodolinda",
+"neighbourhood": "Sant'Abbondio",
+"suburb": "San Rocco",
+"city": "Como",
+"county": "Como",
+"ISO3166-2-lvl6": "IT-CO",
+"region": "Lombardia",
+"ISO3166-2-lvl4": "IT-25",
+"postcode": "22100",
+"country": "Italia",
+"country_code": "it"
+},
+"45.81380,9.08940": {
+"road": "Via Santo Monti",
+"neighbourhood": "San Vitale",
+"suburb": "San Giuliano",
+"village": "Civiglio",
+"city": "Como",
+"county": "Como",
+"ISO3166-2-lvl6": "IT-CO",
+"region": "Lombardia",
+"ISO3166-2-lvl4": "IT-25",
+"postcode": "22100",
+"country": "Italia",
+"country_code": "it"
 }
 }
