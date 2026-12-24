@@ -8932,5 +8932,54 @@
 "postcode": "22100",
 "country": "Italia",
 "country_code": "it"
+},
+"45.79310,9.07261": {
+"road": "Via Strabone",
+"suburb": "Rebbio",
+"city": "Como",
+"county": "Como",
+"ISO3166-2-lvl6": "IT-CO",
+"region": "Lombardia",
+"ISO3166-2-lvl4": "IT-25",
+"postcode": "22100",
+"country": "Italia",
+"country_code": "it"
+},
+"45.78790,9.08173": {
+"road": "Via Giovanni Battista Scalabrini",
+"suburb": "Camerlata",
+"city": "Como",
+"county": "Como",
+"ISO3166-2-lvl6": "IT-CO",
+"region": "Lombardia",
+"ISO3166-2-lvl4": "IT-25",
+"postcode": "22100",
+"country": "Italia",
+"country_code": "it"
+},
+"45.78100,9.10000": {
+"road": "Piazza Quattro Novembre",
+"suburb": "Albate",
+"city": "Como",
+"county": "Como",
+"ISO3166-2-lvl6": "IT-CO",
+"region": "Lombardia",
+"ISO3166-2-lvl4": "IT-25",
+"postcode": "22100",
+"country": "Italia",
+"country_code": "it"
+},
+"45.81180,9.07980": {
+"road": "Piazza Alessandro Volta",
+"neighbourhood": "Lungolago",
+"suburb": "Sant'Agostino",
+"city": "Como",
+"county": "Como",
+"ISO3166-2-lvl6": "IT-CO",
+"region": "Lombardia",
+"ISO3166-2-lvl4": "IT-25",
+"postcode": "22100",
+"country": "Italia",
+"country_code": "it"
 }
 }
