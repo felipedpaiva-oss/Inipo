@@ -74,3 +74,7 @@ A página https://claude.ai/artifact/LaW2Kpc5BTKLn4rmhACHPj lê a planilha ao vi
 - Enviar PushNotification (até 200 caracteres): "Casa Como: N novos (melhor: zona €preço m²). M rascunhos." ou "Casa Como: nada novo hoje."
 - Responder na conversa com a lista dos NOVOS dentro dos critérios (zona, total/aluguel, m², quartos,
   banheiros, mobiliado, andar, link) e as falhas, se houver. Link da planilha no fim.
+
+## Encerrada em 24/12/2026
+
+A família alugou o imóvel da Via Carlo Porta 5. A rotina agendada foi desativada e não roda mais.
